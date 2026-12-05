@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arkadaşlık Wrapped 💗</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{display:flex;justify-content:center;background:#e9c3cd;color:#6b2644;font-family:'Quicksand',system-ui,sans-serif;overflow:hidden}
+#app{position:relative;width:min(100%,440px);height:100%;overflow:hidden;user-select:none;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+#bg{position:absolute;inset:0;background:linear-gradient(rgba(255,248,246,.5),rgba(255,238,243,.5)),url(arkaplan.jpg) center/cover #f4d6df}
+#bars{position:absolute;z-index:6;top:calc(10px + env(safe-area-inset-top,0px));left:12px;right:12px;display:flex;gap:4px}
+.bar{flex:1;height:4px;border-radius:4px;background:rgba(107,38,68,.2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#9c3f62}
+.bar.done i{width:100%}
+.bar.on i{animation:fill 7s linear forwards}
+.hold .bar.on i{animation-play-state:paused}
+@keyframes fill{to{width:100%}}
+#tools{position:absolute;z-index:6;top:calc(24px + env(safe-area-inset-top,0px));right:12px;display:flex;gap:8px}
+.tb{width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.65);font-size:1.1rem;cursor:pointer}
+.g{position:absolute;z-index:1;pointer-events:none;animation:tw var(--t) ease-in-out infinite var(--l)}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1) rotate(35deg)}}
+#stage{position:absolute;z-index:3;inset:0;padding:74px 22px calc(34px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+.a{animation:up .7s cubic-bezier(.3,1.5,.5,1) backwards var(--d,0s)}
+@keyframes up{from{opacity:0;transform:translateY(26px) scale(.85)}}
+.sm{font-size:.85rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.h1{font-family:'Dancing Script',cursive,serif;font-size:clamp(3.2rem,15vw,4.2rem);line-height:1}
+.h2{font-family:'Dancing Script',cursive,serif;font-size:clamp(2rem,9vw,2.6rem);line-height:1.1}
+.q{font-family:'Dancing Script',cursive,serif;font-size:clamp(2.2rem,10vw,3rem);line-height:1.15}
+.big{font-size:3rem;font-weight:700}
+.sh{background:linear-gradient(100deg,#9c3f62 30%,#d98aa6 44%,#f3cf86 50%,#d98aa6 56%,#9c3f62 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 1px 4px rgba(255,255,255,.95));animation:up .7s cubic-bezier(.3,1.5,.5,1) backwards var(--d,0s),shine 3s linear infinite}
+@keyframes shine{from{background-position:120% 0}to{background-position:-120% 0}}
+.names{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.names>div{font-family:'Dancing Script',cursive,serif;font-size:1.9rem;padding:2px 16px;border-radius:30px;background:rgba(255,255,255,.55)}
+.pols{display:flex;justify-content:center;align-items:center;width:100%}
+.pol{background:#fff;padding:7px 7px 26px;width:46%;margin:0 -3%;transform:rotate(var(--r));box-shadow:0 6px 14px rgba(107,38,68,.25)}
+.pol img,.pol .ph{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#fff}
+.pol.one{width:min(70%,260px)}
+.pol.one img,.pol.one .ph{aspect-ratio:auto;max-height:38vh;object-fit:contain}
+.gal{display:flex;flex-wrap:wrap;justify-content:center;width:100%;gap:4px 0}
+.gal .pol{width:31%;margin:0 -1%;padding:5px 5px 18px;animation:up .6s cubic-bezier(.3,1.5,.5,1) backwards var(--d,0s)}
+.gal .pol img,.gal .pol .ph{aspect-ratio:1;object-position:50% 30%}
+.gal.g4 .pol{width:40%;margin:0 -2%}
+.gal.nat .pol{width:auto;margin:0 -1%}
+.gal.nat .pol img{width:auto;height:var(--h,16vh);aspect-ratio:auto;object-fit:contain}
+.gal.nat .pol .ph{width:calc(var(--h,16vh)*.75);height:var(--h,16vh);aspect-ratio:auto}
+.ph{display:flex!important;align-items:center;justify-content:center;text-align:center;padding:8px;font-size:.7rem;font-weight:700;color:#c0577e;background:repeating-linear-gradient(45deg,#fde8ee,#fde8ee 10px,#fff 10px,#fff 20px)!important}
+.pol.one .ph{aspect-ratio:1!important}
+.st,.aw{display:flex;align-items:center;gap:12px;width:100%;padding:10px 16px;border-radius:18px;background:rgba(255,255,255,.55);text-align:left}
+.st b{font-size:1.7rem;min-width:5.2ch;text-align:right}
+.aw{justify-content:space-between;font-weight:700;font-size:.95rem}
+.aw span:last-child{text-align:right}
+.aw span:first-child{font-family:'Dancing Script',cursive,serif;font-size:1.5rem}
+.again{border:0;border-radius:30px;padding:11px 26px;font:700 1rem 'Quicksand',sans-serif;color:#fff;background:#9c3f62;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="bg"></div>
+ <div id="bars"></div>
+ <div id="tools"><button class="tb" id="mus" aria-label="Müziği aç veya kapat">🎵</button><button class="tb" id="snd" aria-label="Ses efektlerini aç veya kapat">🔔</button></div>
+ <audio id="mzk" src="sarki.mp3" loop preload="auto"></audio>
+ <div id="stage"></div>
+</div>
+<script>
+// ✏️ BURAYI KENDİNE GÖRE DEĞİŞTİR
+const TARIH = "2023-09-26";   // Tanıştığımız gün / ilk fotoğraf (YIL-AY-GÜN)
+const ISIMLER = ["Seher", "Meri", "Nüdemisko", "Yadi", "Hüss"];
+const STATLAR = [             // [yazı, sayı, emoji]  (56 gerçek, diğerleri örnek)
+  ["Ağlanan ders", 56, "😭"],
+  ["Çekilen fotoğraf", 9999, "📸"],
+  ["İçilen kahve", 1826, "☕"],
+  ["Ezberlenen ilaç adı", 2400, "💊"]
+];
+const REPLIK = ["Bu dönem günü gününe çalışacağız!", "(her dönemin ilk günü söylenir 🙃)"];
+const ODULLER = [
+  ["Seher", "Herkesin Fotoğrafçısı 📸"],
+  ["Meri", "En Aşk Kadın 💘"],
+  ["Nüdemisko", "Not Tutan 📓"],
+  ["Yadi", "Sosyal Aktiviteler Başkanı 🎉"],
+  ["Hüss", "En Çalışkan 📚"]
+];
+// Fotoğraf adları (aynı klasöre yükle). 4 tane varsa listeden fazlalığı sil.
+const LAB = ["lab1.jpg", "lab2.jpg", "lab3.jpg", "lab4.jpg"];
+const KONGRE = ["kongre1.jpg", "kongre2.jpg", "kongre3.jpg", "kongre4.jpg"];
+const ANI = ["ani1.jpg", "ani2.jpg"];
+// Diğerleri: ilk.jpg (ilk fotoğraf), hep.jpg (final fotoğrafı), sarki.mp3 (arka plan müziği)
+
+const D = new Date(TARIH);
+const GUN = Math.max(0, Math.floor((Date.now() - D) / 864e5));
+const YIL = Math.floor(GUN / 365.25);
+const A = (h, d, c) => '<div class="a ' + (c || "") + '" style="--d:' + d + 's">' + h + "</div>";
+const POL = (fs, d) => '<div class="pols a" style="--d:' + d + 's">' + fs.map((f, i) =>
+  '<figure class="pol' + (fs.length < 2 ? " one" : "") + '" style="--r:' + [-5, 4, -3][i % 3] + 'deg"><img src="' + f + '" alt="" onerror="yok(this)"></figure>').join("") + "</div>";
+function yok(i) {
+  const d = document.createElement("div");
+  d.className = "ph";
+  d.innerHTML = "📷<br>" + i.getAttribute("src");
+  i.replaceWith(d);
+}
+
+const GAL = (fs, d, nat) => '<div class="gal' + (nat ? " nat" : fs.length === 4 ? " g4" : "") + '"' + (nat ? ' style="--h:' + (fs.length > 4 ? 14 : fs.length > 2 ? 19 : 24) + 'vh"' : "") + '>' + fs.map((f, i) =>
+  '<figure class="pol" style="--r:' + [-6, 4, -3, 5, -4][i % 5] + 'deg;--d:' + (d + i * .15) + 's"><img src="' + f + '" alt="" onerror="yok(this)"></figure>').join("") + "</div>";
+
+const CARDS = [
+  () => A("2026", .1, "sm") + A("Arkadaşlık<br>Wrapped", .3, "h1 sh") +
+    '<div class="names">' + ISIMLER.map((n, i) => A(n, .8 + i * .25)).join("") + "</div>" + A("dokun ve başla 💗", 2.3, "sm"),
+  () => A("İlk fotoğrafımız", .1, "sm") + POL(["ilk.jpg"], .3) +
+    A(D.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }), .9, "h2 sh") +
+    A('<span class="big cnt" data-to="' + GUN + '">0</span><br>gündür birlikteyiz, ' + (YIL + 1) + ". yılımızdayız ✨", 1.2),
+  () => A("Rakamlarla biz", .1, "h2 sh") + STATLAR.map((s, i) =>
+    A("<span style='font-size:1.6rem'>" + s[2] + '</span><b class="cnt" data-to="' + s[1] + '">0</b><span>' + s[0] + "</span>", .4 + i * .3, "st")).join(""),
+  () => A("Lab önlüğü dönemi 🥼", .1, "h2 sh") + GAL(LAB, .3) + A("Önlüğümüz beyaz, kalbimiz pembe 🎀", .9),
+  () => A("Kongre gezginleri 🎓", .1, "h2 sh") + GAL(KONGRE, .3, true) + A("Yakamızda rozet, elimizde kahve ☕", .9),
+  () => A("Anılarımız 📸", .1, "h2 sh") + GAL(ANI, .3, true) + A("Piknikler, kafeler, sarılmalar… hepsi kalbimizde 💗", .9),
+  () => A("En çok söylediğimiz cümle", .1, "sm") + A("“" + REPLIK[0] + "”", .5, "q sh") + A(REPLIK[1], 1.2),
+  () => A("Ödül töreni 🏆", .1, "h2 sh") + ODULLER.map((o, i) =>
+    A("<span>" + o[0] + "</span><span>" + o[1] + "</span>", .4 + i * .3, "aw")).join(""),
+  () => POL(["hep.jpg"], .1) + A("İyi ki varsınız", .6, "h1 sh") + A("5 kalp, sayısız anı, sonsuz arkadaşlık 💗", 1) +
+    A('<button class="again" onclick="event.stopPropagation();go(0)">Baştan izle ↺</button>', 1.4)
+];
+
+// 🔊 Ses efektleri (dosya gerekmez)
+let ses = true, AC = null, ok = false, cur = -1, t0 = 0;
+try { ses = localStorage.getItem("ses") !== "0"; } catch (e) {}
+function nt(f, t, s, v) {
+  const a = AC || (AC = new (window.AudioContext || window.webkitAudioContext)());
+  if (a.state === "suspended") a.resume();
+  const o = a.createOscillator(), g = a.createGain(), st = a.currentTime + t;
+  o.frequency.value = f;
+  g.gain.setValueAtTime(.0001, st);
+  g.gain.exponentialRampToValueAtTime(v, st + .01);
+  g.gain.exponentialRampToValueAtTime(.0001, st + s);
+  o.connect(g); g.connect(a.destination);
+  o.start(st); o.stop(st + s + .05);
+}
+function zil(f, t, s, v) { nt(f, t, s, v); nt(f * 2.01, t, s * .6, v * .35); }
+function chime(son) {
+  if (!ses || !ok) return;
+  try { (son ? [523, 659, 784, 1047, 1319] : [1047, 1319, 1568]).forEach((f, i) => zil(f, i * .08, son ? 1.6 : .6, .1)); } catch (e) {}
+}
+const snd = document.getElementById("snd");
+snd.textContent = ses ? "🔔" : "🔕";
+snd.addEventListener("click", e => {
+  e.stopPropagation(); ok = true; ses = !ses;
+  try { localStorage.setItem("ses", ses ? "1" : "0"); } catch (err) {}
+  snd.textContent = ses ? "🔔" : "🔕";
+  chime(false);
+});
+
+// 🎵 Arka plan müziği: sarki.mp3 dosyasını aynı klasöre yükle (yoksa düğme gizlenir)
+const mzk = document.getElementById("mzk"), mus = document.getElementById("mus");
+let muz = true;
+try { muz = localStorage.getItem("muz") !== "0"; } catch (e) {}
+mzk.volume = .5;
+mzk.addEventListener("error", () => { mus.style.display = "none"; });
+function muzik() {
+  mus.textContent = muz ? "🎵" : "🔇";
+  if (muz && ok) { const pr = mzk.play(); if (pr) pr.catch(() => {}); } else mzk.pause();
+}
+mus.textContent = muz ? "🎵" : "🔇";
+mus.addEventListener("click", e => {
+  e.stopPropagation(); ok = true; muz = !muz;
+  try { localStorage.setItem("muz", muz ? "1" : "0"); } catch (err) {}
+  muzik();
+});
+document.addEventListener("visibilitychange", () => { if (document.hidden) mzk.pause(); else muzik(); });
+
+// ✨ Pembe ışıltı
+const app = document.getElementById("app");
+for (let i = 0; i < 28; i++) {
+  const s = document.createElement("b");
+  s.className = "g";
+  s.textContent = ["✦", "✧", "✨", "💗"][i % 4];
+  s.style.color = ["#fff", "#e59ab3", "#e9c46a"][i % 3];
+  s.style.cssText += ";left:" + Math.random() * 100 + "%;top:" + Math.random() * 100 + "%;font-size:" + (10 + Math.random() * 16) + "px;--t:" + (2 + Math.random() * 3) + "s;--l:-" + Math.random() * 4 + "s";
+  app.appendChild(s);
+}
+
+// 📱 Hikâye akışı
+const bars = document.getElementById("bars"), stage = document.getElementById("stage");
+CARDS.forEach(() => {
+  const b = document.createElement("div");
+  b.className = "bar";
+  b.innerHTML = "<i></i>";
+  b.firstChild.addEventListener("animationend", () => { if (cur < CARDS.length - 1) go(cur + 1); });
+  bars.appendChild(b);
+});
+function go(i) {
+  i = Math.max(0, Math.min(CARDS.length - 1, i));
+  cur = i;
+  [...bars.children].forEach((b, j) => { b.className = "bar" + (j < i ? " done" : ""); });
+  void bars.offsetWidth;
+  bars.children[i].classList.add(i < CARDS.length - 1 ? "on" : "done");
+  stage.innerHTML = CARDS[i]();
+  stage.querySelectorAll(".cnt").forEach(el => {
+    const to = +el.dataset.to, s = performance.now();
+    const f = t => {
+      const p = Math.min(1, (t - s) / 1600);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))).toLocaleString("tr-TR");
+      if (p < 1) requestAnimationFrame(f);
+    };
+    requestAnimationFrame(f);
+  });
+  chime(i === CARDS.length - 1);
+}
+app.addEventListener("pointerdown", e => {
+  t0 = Date.now(); app.classList.add("hold");
+  if (!e.target.closest("#tools")) { ok = true; if (mzk.paused) muzik(); }
+});
+["pointerup", "pointercancel", "pointerleave"].forEach(ev => app.addEventListener(ev, () => app.classList.remove("hold")));
+app.addEventListener("click", e => {
+  if (Date.now() - t0 > 250) return;
+  const r = app.getBoundingClientRect();
+  go(e.clientX - r.left < r.width * .33 ? cur - 1 : cur + 1);
+});
+addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") go(cur + 1);
+  if (e.key === "ArrowLeft") go(cur - 1);
+});
+go(0);
+</script>
+</body>
+</html>
